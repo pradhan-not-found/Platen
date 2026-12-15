@@ -2427,3 +2427,15 @@ body {
   .app-copy p { font-size: 18px; }
   .app-links { margin-top: 22px; gap: 12px 24px; }
 }
+
+/* controls are not text: never selectable or long-press-copyable */
+button,
+a,
+[role="button"],
+.text-btn,
+.glass-btn,
+.caps {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
