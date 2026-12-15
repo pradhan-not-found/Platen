@@ -735,3 +735,66 @@ body:has(.m-app) { background: #171717 !important; }
 /* quicker opening card */
 .np-splash { transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.6, 0, 0.3, 1); }
 .np-splash-word { animation-duration: 0.45s; animation-delay: 0s; }
+
+/* ================================================================
+   As in the video: the controls sit on the sheet's lower edge (only
+   the lamp toggle by day, the dials appear at night), and switching
+   the lamp fades the sheet like a room going dark.
+   ================================================================ */
+@property --m-sheet-1 { syntax: "<color>"; inherits: true; initial-value: #f6f1e7; }
+@property --m-sheet-2 { syntax: "<color>"; inherits: true; initial-value: #ece5d8; }
+.m-app { transition: --m-sheet-1 0.7s ease, --m-sheet-2 0.7s ease; }
+
+.m-stage { padding-bottom: 0; }
+.m-dials {
+  position: relative;
+  z-index: 5;
+  margin-top: -62px;
+  min-height: 62px;
+  background: none;
+}
+.m-dials.is-day .m-round { color: rgba(42, 39, 35, 0.78); }
+.m-dials.is-day .m-round:active { background: rgba(42, 39, 35, 0.08); }
+.is-dark .m-dials {
+  background: linear-gradient(180deg, rgba(23, 23, 23, 0), rgba(23, 23, 23, 0.55) 60%);
+}
+
+/* the lamp: the room goes dark first, then the beam grows out of the carriage */
+.m-beam {
+  transform-origin: 50% 100%;
+  animation: m-lamp 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes m-lamp {
+  0%, 32% { transform: translateX(-50%) scale(0.12); opacity: 0; }
+  42% { transform: translateX(-50%) scale(0.2); opacity: 1; }
+  100% { transform: translateX(-50%) scale(1); }
+}
+
+/* at night the machine is only lit by its lamp */
+.m-rod, .m-box, .m-hammer { transition: filter 0.6s ease; }
+.is-dark .m-rod { filter: brightness(0.7); }
+.is-dark .m-box { filter: brightness(0.66) saturate(0.85); }
+.is-dark .m-hammer { filter: brightness(0.8); }
+
+/* the strike: a short white zigzag of spark at the steel band */
+.m-spark {
+  width: 11px;
+  margin-left: -4px;
+  background: none;
+  box-shadow: none;
+}
+.m-spark::before,
+.m-spark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.m-spark::before {
+  background: #ffffff;
+  clip-path: polygon(55% 0, 22% 27%, 74% 47%, 26% 73%, 62% 100%, 44% 100%, 6% 73%, 56% 47%, 4% 27%, 40% 0);
+}
+.m-spark::after {
+  inset: -8px -10px;
+  background: radial-gradient(closest-side, rgba(200, 235, 255, 0.85), rgba(150, 210, 255, 0) 100%);
+  filter: blur(3px);
+}
