@@ -2,6 +2,6 @@
   "appId": "app.platen.typewriter",
   "appName": "Platen",
   "webDir": "www",
-  "backgroundColor": "#161616",
+  "backgroundColor": "#d41414",
   "android": { "allowMixedContent": false }
 }

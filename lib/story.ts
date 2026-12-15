@@ -177,10 +177,6 @@ export async function makeStory({ text, from }: { text: string; from?: string })
     g.drawImage(t, (SW - mw) / 2, SH - 230 - mh / 2);
     g.globalAlpha = 1;
   } catch {}
-  // a short rule above the mark
-  g.fillStyle = "rgba(27,25,23,0.35)";
-  g.fillRect(SW / 2 - 40, SH - 330, 80, 2);
-
   return new Promise<Blob>((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error("toBlob"))), "image/png"));
 }
 

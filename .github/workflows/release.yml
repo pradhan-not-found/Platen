@@ -91,8 +91,9 @@ jobs:
           PLATEN_EXPORT=1 npx next build
           rm -rf mobile/www
           cp -R .next-export mobile/www
-          # the app opens straight onto the typewriter
-          echo '<!doctype html><meta charset="utf-8"><title>Platen</title><script>location.replace("/app/")</script>' > mobile/www/index.html
+          # the app opens straight onto the page: Capacitor serves the root index.html
+          # for every extensionless path, so the root must be the app page itself (a redirect would loop)
+          cp mobile/www/app/index.html mobile/www/index.html
 
       - name: Sync the Android project
         working-directory: mobile
