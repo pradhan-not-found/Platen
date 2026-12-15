@@ -188,8 +188,7 @@ export default function Typewriter({ blank = false }: { blank?: boolean }) {
     const fit = () => {
       // leave room for the side rail on both sides so controls never overlap the machine
       const rail = 24;
-      // show the full machine plus the line being typed; older lines feed up out of view
-      setScale(Math.max(0.36, Math.min(1, (el.clientWidth - rail) / 800, el.clientHeight / 1010)));
+      setScale(Math.max(0.36, Math.min(1, (el.clientWidth - rail) / 800, el.clientHeight / 860)));
     };
     fit();
     const ro = new ResizeObserver(fit);
@@ -206,23 +205,43 @@ export default function Typewriter({ blank = false }: { blank?: boolean }) {
       ty = 0,
       cx = 0,
       cy = 0,
+      kick = 0,
+      active = false,
       raf = 0;
+    const t0 = performance.now();
     const onMove = (e: PointerEvent) => {
       const r = panel.getBoundingClientRect();
       tx = (e.clientX - r.left) / r.width - 0.5;
       ty = (e.clientY - r.top) / r.height - 0.5;
+      active = true;
     };
     const onLeave = () => {
       tx = 0;
       ty = 0;
+      active = false;
     };
-    const loop = () => {
-      cx += (tx - cx) * 0.06;
-      cy += (ty - cy) * 0.06;
-      stage.style.setProperty("--ry", `${(cx * 14).toFixed(3)}deg`);
-      stage.style.setProperty("--rx", `${(8 - cy * 7).toFixed(3)}deg`);
+    // every keystroke jolts the machine a touch, like a typebar striking the platen
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key.length === 1 || e.key === "Enter" || e.key === "Backspace") kick = Math.min(1.6, kick + (e.key === "Enter" ? 1.6 : 0.8));
+    };
+    const onInput = () => {
+      kick = Math.min(1.6, kick + 0.8);
+    };
+    const loop = (now: number) => {
+      // when the pointer is away the machine breathes on a slow drift
+      const t = (now - t0) / 1000;
+      const ix = active ? tx : Math.sin(t * 0.35) * 0.22;
+      const iy = active ? ty : Math.sin(t * 0.27 + 1.3) * 0.14;
+      cx += (ix - cx) * 0.06;
+      cy += (iy - cy) * 0.06;
+      kick *= 0.82;
+      stage.style.setProperty("--ry", `${(cx * 24).toFixed(3)}deg`);
+      stage.style.setProperty("--rx", `${(9 - cy * 12 + kick * 1.4).toFixed(3)}deg`);
+      stage.style.setProperty("--kz", `${(-kick * 6).toFixed(2)}px`);
       raf = requestAnimationFrame(loop);
     };
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("input", onInput, true);
     panel.addEventListener("pointermove", onMove);
     panel.addEventListener("pointerleave", onLeave);
     raf = requestAnimationFrame(loop);
@@ -230,6 +249,8 @@ export default function Typewriter({ blank = false }: { blank?: boolean }) {
       cancelAnimationFrame(raf);
       panel.removeEventListener("pointermove", onMove);
       panel.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("input", onInput, true);
     };
   }, []);
 
@@ -361,6 +382,8 @@ export default function Typewriter({ blank = false }: { blank?: boolean }) {
                   <span>{header.left}</span>
                   <span>{header.right}</span>
                 </header>
+                {/* a fresh sheet stands tall above the bail, like a real one just rolled in */}
+                {mode === "compose" && <div className="paper-lift" aria-hidden />}
                 <div className="paper-body">{body}</div>
               </div>
             </div>
@@ -435,6 +458,12 @@ export default function Typewriter({ blank = false }: { blank?: boolean }) {
 
 
       <div className="controls" role="toolbar" aria-label="Typewriter controls">
+          <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden>
+            <filter id="ctl-ink" x="-20%" y="-20%" width="140%" height="140%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="3" />
+              <feDisplacementMap in="SourceGraphic" scale="1.1" />
+            </filter>
+          </svg>
         <span className="ctl-words" aria-live="polite" aria-label={`${words} ${words === 1 ? "word" : "words"}`} title="Words">
           {words}
         </span>
@@ -513,9 +542,12 @@ export default function Typewriter({ blank = false }: { blank?: boolean }) {
 }
 
 function Icon({ d }: { d: string }) {
+  // heavy, rounded strokes with a faint ink wobble: drawn to sit with the typewriter lettering
   return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d={d} />
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <g filter="url(#ctl-ink)">
+        <path d={d} />
+      </g>
     </svg>
   );
 }

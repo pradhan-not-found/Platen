@@ -1780,11 +1780,23 @@ body {
   gap: 44px;
 }
 
-/* /write: the whole machine sits inside the panel (keyboard included), same 3D look */
-.scene {
-  height: 1440px;
-  perspective-origin: 50% 53.4%; /* = 769px, unchanged */
+/* /write controls: count in the bold typewriter face, inked icons, all white */
+.controls .ctl-words {
+  font-family: var(--type);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 0;
 }
+.controls .ctl-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* fresh sheet: blank paper above the first line so it fills the panel */
+.paper-lift {
+  height: 520px;
+}
+/* 3D: the stage also dips toward the desk on each keystroke */
 .stage {
-  transform-origin: 50% 62%; /* = 893px, unchanged */
+  transform: translateZ(var(--kz, 0px)) rotateX(var(--rx, 8deg)) rotateY(var(--ry, 0deg));
 }
