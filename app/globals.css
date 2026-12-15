@@ -1609,29 +1609,44 @@ body {
     0 -1px 0 rgba(20, 19, 18, 0.04);
 }
 
-/* wordmark: the "platen" lettering set inside an engraved well, the twin of Install */
+/* wordmark: the "platen." lettering cut straight into the page, no well */
 .wordmark {
-  display: inline-flex;
-  align-items: center;
-  height: 44px;
-  padding: 0 22px;
-  border-radius: 999px;
-  background:
-    linear-gradient(180deg, rgba(20, 19, 18, 0.07) 0%, rgba(20, 19, 18, 0.025) 45%, rgba(255, 255, 255, 0.4) 100%),
-    #f3f2ef;
-  box-shadow:
-    inset 0 2px 3px rgba(20, 19, 18, 0.16),
-    inset 0 1px 1px rgba(20, 19, 18, 0.12),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 0 0 1px rgba(20, 19, 18, 0.06),
-    0 1px 0 #fff,
-    0 -1px 0 rgba(20, 19, 18, 0.04);
-}
-.wordmark-type {
+  position: relative;
   display: block;
-  width: 64px;
-  height: 18px;
-  background: #3b3834;
-  -webkit-mask: url(/wordmark.png) center / contain no-repeat;
-  mask: url(/wordmark.png) center / contain no-repeat;
+  width: 80px;
+  height: 21px;
+  --wm: url(/wordmark.png);
+}
+.wordmark-type,
+.wordmark::before,
+.wordmark::after {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+/* the floor of the cut */
+.wordmark-type {
+  background: linear-gradient(180deg, #2a2724 0%, #45413c 100%);
+  -webkit-mask: var(--wm) center / contain no-repeat;
+  mask: var(--wm) center / contain no-repeat;
+}
+/* light catching the lower lip, just outside the letters */
+.wordmark::after {
+  content: "";
+  background: #fff;
+  -webkit-mask: var(--wm) center calc(50% + 1px) / contain no-repeat, var(--wm) center / contain no-repeat;
+  -webkit-mask-composite: source-out;
+  mask: var(--wm) center calc(50% + 1px) / contain no-repeat, var(--wm) center / contain no-repeat;
+  mask-composite: subtract;
+}
+/* shadow cast by the upper wall, just inside the letters */
+.wordmark::before {
+  content: "";
+  z-index: 1;
+  background: #000;
+  opacity: 0.7;
+  -webkit-mask: var(--wm) center / contain no-repeat, var(--wm) center calc(50% + 1.2px) / contain no-repeat;
+  -webkit-mask-composite: source-out;
+  mask: var(--wm) center / contain no-repeat, var(--wm) center calc(50% + 1.2px) / contain no-repeat;
+  mask-composite: subtract;
 }
