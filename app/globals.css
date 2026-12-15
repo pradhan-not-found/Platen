@@ -1755,7 +1755,8 @@ body {
   background: #141312;
 }
 .intro-links {
-  align-items: center;
+  /* ascender tops line up, so both lines of type share a baseline */
+  align-items: flex-start;
 }
 .intro-links a.engrave {
   padding: 0;
