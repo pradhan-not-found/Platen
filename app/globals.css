@@ -1779,3 +1779,12 @@ body {
   margin-top: clamp(26px, 4vh, 40px);
   gap: 44px;
 }
+
+/* /write: the whole machine sits inside the panel (keyboard included), same 3D look */
+.scene {
+  height: 1440px;
+  perspective-origin: 50% 53.4%; /* = 769px, unchanged */
+}
+.stage {
+  transform-origin: 50% 62%; /* = 893px, unchanged */
+}

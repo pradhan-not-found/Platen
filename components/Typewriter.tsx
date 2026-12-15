@@ -188,7 +188,8 @@ export default function Typewriter({ blank = false }: { blank?: boolean }) {
     const fit = () => {
       // leave room for the side rail on both sides so controls never overlap the machine
       const rail = 24;
-      setScale(Math.max(0.36, Math.min(1, (el.clientWidth - rail) / 800, el.clientHeight / 860)));
+      // show the full machine plus the line being typed; older lines feed up out of view
+      setScale(Math.max(0.36, Math.min(1, (el.clientWidth - rail) / 800, el.clientHeight / 1010)));
     };
     fit();
     const ro = new ResizeObserver(fit);
