@@ -339,6 +339,9 @@ button {
   width: 760px;
   height: 640px;
   transform-style: preserve-3d;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 .carriage,
 .body {
