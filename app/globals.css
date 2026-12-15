@@ -2033,3 +2033,18 @@ body {
   font-size: 16px;
   line-height: 1.6;
 }
+
+/* letters pressed into the paper: ink in a shallow cut, light on the lower lip */
+.pc-body,
+.pc-sign,
+.paper-body p,
+.paper-body .tw-compose {
+  color: #2a2622;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95),
+    0 -0.7px 0 rgba(60, 40, 20, 0.4);
+}
+.pc-icon {
+  color: #3a3530;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.8)) drop-shadow(0 -0.6px 0 rgba(60, 40, 20, 0.3));
+}
