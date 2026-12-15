@@ -1,58 +1,27 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-
-type BIPEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
+import { useEffect, useState } from "react";
+import { ANDROID_APK } from "@/lib/download";
 
 /**
- * "install": on phones it installs the Platen PWA, or shows the
- * Add-to-Home-Screen steps on iOS; elsewhere it opens the app page.
+ * "install": downloads the Platen Android app straight away. iPhone has no app file to
+ * download, so there it shows the Add to Home Screen steps instead.
  */
 export default function InstallButton() {
-  const deferred = useRef<BIPEvent | null>(null);
-  const [canPrompt, setCanPrompt] = useState(false);
-  const [installed, setInstalled] = useState(false);
   const [tip, setTip] = useState(false);
   const [ios, setIos] = useState(false);
 
   useEffect(() => {
     setIos(/iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
-    setInstalled(window.matchMedia("(display-mode: standalone)").matches);
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
-    const onPrompt = (e: Event) => {
-      e.preventDefault();
-      deferred.current = e as BIPEvent;
-      setCanPrompt(true);
-    };
-    const onInstalled = () => {
-      setInstalled(true);
-      setCanPrompt(false);
-    };
-    window.addEventListener("beforeinstallprompt", onPrompt);
-    window.addEventListener("appinstalled", onInstalled);
-    return () => {
-      window.removeEventListener("beforeinstallprompt", onPrompt);
-      window.removeEventListener("appinstalled", onInstalled);
-    };
   }, []);
 
-  const onClick = async () => {
-    if (deferred.current) {
-      await deferred.current.prompt();
-      const { outcome } = await deferred.current.userChoice;
-      if (outcome === "accepted") setInstalled(true);
-      deferred.current = null;
-      setCanPrompt(false);
-      return;
-    }
-    if (ios && !installed) {
-      setTip((t) => !t);
-      return;
-    }
-    window.location.href = "/app";
+  const onClick = () => {
+    if (ios) return setTip((t) => !t);
+    window.location.href = ANDROID_APK;
   };
 
-  const label = installed ? "Open app" : canPrompt ? "Install" : "Get the app";
+  const label = ios ? "Add Platen to your home screen" : "Download the Platen app";
 
   return (
     <div className="install">
