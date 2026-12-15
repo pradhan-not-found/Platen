@@ -1,0 +1,26 @@
+import type { Metadata, Viewport } from "next";
+import { Courier_Prime, Fragment_Mono } from "next/font/google";
+import "./globals.css";
+
+// Paper type (typewriter serif with a true italic) and a sans-mono stand-in for
+// Courier Prime Sans until its licensed files are added to /public/fonts.
+const type = Courier_Prime({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-type" });
+const label = Fragment_Mono({ subsets: ["latin"], weight: "400", variable: "--font-label" });
+
+export const metadata: Metadata = {
+  title: "Platen — a typewriter for letters that matter",
+  description: "A quiet typewriter for letters that matter. Write slowly, keep it forever.",
+  applicationName: "Platen",
+  appleWebApp: { capable: true, title: "Platen", statusBarStyle: "black-translucent" },
+  icons: { icon: [{ url: "/icons/32", sizes: "32x32", type: "image/png" }, { url: "/icons/192", sizes: "192x192", type: "image/png" }], apple: "/icons/180" },
+};
+
+export const viewport: Viewport = { themeColor: "#ffffff" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${type.variable} ${label.variable}`}>
+      <body>{children}</body>
+    </html>
+  );
+}
