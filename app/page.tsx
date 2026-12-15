@@ -20,10 +20,10 @@ export default function Home() {
           to someone who will watch it type itself out, the way it was written.
         </p>
         <div className="intro-links">
-          <a href="/write" className="engrave" aria-label="Write a letter" style={{ ["--wm" as string]: "url(/write-a-letter.png)", width: 163 }}>
+          <a href="/write" className="engrave" aria-label="Write a letter" style={{ ["--wm" as string]: "url(/write-a-letter.png)", width: 186, height: 20 }}>
                 <span className="engrave-ink" />
               </a>
-          <a href="/app" className="engrave" aria-label="Get the app" style={{ ["--wm" as string]: "url(/get-the-app.png)", width: 128, height: 21.6 }}>
+          <a href="/app" className="engrave" aria-label="Get the app" style={{ ["--wm" as string]: "url(/get-the-app.png)", width: 146, height: 24.8 }}>
                 <span className="engrave-ink" />
               </a>
         </div>

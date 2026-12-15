@@ -1641,7 +1641,7 @@ body {
 /* the floor of the cut */
 .wordmark-type,
 .engrave-ink {
-  background: linear-gradient(180deg, #2a2724 0%, #45413c 100%);
+  background: #2b2825;
   -webkit-mask: var(--wm) center / contain no-repeat;
   mask: var(--wm) center / contain no-repeat;
 }
@@ -1661,7 +1661,7 @@ body {
   content: "";
   z-index: 1;
   background: #000;
-  opacity: 0.7;
+  opacity: 0.32;
   -webkit-mask: var(--wm) center / contain no-repeat, var(--wm) center calc(50% + 1.2px) / contain no-repeat;
   -webkit-mask-composite: source-out;
   mask: var(--wm) center / contain no-repeat, var(--wm) center calc(50% + 1.2px) / contain no-repeat;
@@ -1729,7 +1729,7 @@ body {
   display: block;
 }
 .engrave .engrave-ink {
-  background: linear-gradient(180deg, #2a2724 0%, #45413c 100%);
+  background: #2b2825;
   -webkit-mask: var(--wm) center / contain no-repeat;
   mask: var(--wm) center / contain no-repeat;
 }
@@ -1745,7 +1745,7 @@ body {
   content: "";
   z-index: 1;
   background: #000;
-  opacity: 0.7;
+  opacity: 0.32;
   -webkit-mask: var(--wm) center / contain no-repeat, var(--wm) center calc(50% + 1.2px) / contain no-repeat;
   -webkit-mask-composite: source-out;
   mask: var(--wm) center / contain no-repeat, var(--wm) center calc(50% + 1.2px) / contain no-repeat;
@@ -1772,4 +1772,10 @@ body {
   height: auto;
   transform: none;
   transition: none;
+}
+
+/* landing links: a quiet pair of engraved words under the paragraph */
+.site > .intro .intro-links {
+  margin-top: clamp(26px, 4vh, 40px);
+  gap: 44px;
 }
