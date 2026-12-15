@@ -1800,3 +1800,217 @@ body {
 .stage {
   transform: translateZ(var(--kz, 0px)) rotateX(var(--rx, 8deg)) rotateY(var(--ry, 0deg));
 }
+
+/* ================================================================
+   Paper texture (shared by the sheet in the machine and the preview card)
+   ================================================================ */
+:root {
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .36  0 0 0 0 .27  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  --fibre: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.012 .22' numOctaves='3' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .44  0 0 0 0 .33  0 0 0 .1 -.02'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  --mottle: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='2' seed='9' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .47  0 0 0 0 .32  0 0 0 .14 -.03'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>");
+}
+.paper {
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.035), rgba(0, 0, 0, 0) 7%, rgba(0, 0, 0, 0) 93%, rgba(0, 0, 0, 0.04)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 18%),
+    var(--grain),
+    var(--fibre),
+    var(--mottle),
+    #f3eee3;
+}
+
+/* ================================================================
+   /write: machine (2) | live preview (1)
+   ================================================================ */
+.write-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  gap: 18px;
+  margin: 0 var(--gutter) clamp(10px, 2.4vh, 28px);
+}
+.write-grid > .panel {
+  margin: 0;
+  height: auto;
+  min-height: 0;
+}
+/* the right side is just the sheet: the words, three quiet controls, and the mark */
+.preview {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  color: #161412;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 22%),
+    var(--grain),
+    var(--fibre),
+    var(--mottle),
+    #f3eee3;
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.07),
+    0 1px 2px rgba(0, 0, 0, 0.05),
+    0 22px 44px -26px rgba(60, 40, 10, 0.4);
+}
+.pc-tools {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 16px 0;
+  color: #2b2825;
+}
+.pc-words {
+  font-family: var(--type);
+  font-weight: 700;
+  font-size: 17px;
+  margin-right: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.pc-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.2s;
+}
+.pc-icon:hover {
+  opacity: 1;
+}
+.pc-icon:focus-visible {
+  outline: 1px solid currentColor;
+}
+.preview-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px clamp(20px, 2.4vw, 34px) 24px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(20, 19, 18, 0.2) transparent;
+}
+.preview-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.preview-scroll::-webkit-scrollbar-thumb {
+  background: rgba(20, 19, 18, 0.18);
+  border-radius: 6px;
+}
+.pc-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: center;
+  font-family: var(--type);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.pc-sign {
+  margin-top: 18px;
+  text-align: right;
+  font-family: var(--type);
+  font-size: 14px;
+}
+.preview .pc-mark {
+  align-self: center;
+  flex: none;
+  width: 64px;
+  height: 17px;
+  margin: 6px 0 20px;
+  background: #2b2825;
+  opacity: 0.8;
+  -webkit-mask: url(/wordmark.png) center / contain no-repeat;
+  mask: url(/wordmark.png) center / contain no-repeat;
+}
+
+/* tablets and phones: machine on top, preview below, each in its own space */
+@media (max-width: 900px) {
+  .write-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .pc-tools {
+    padding-top: 10px;
+  }
+}
+@media (max-width: 640px) {
+  .write-grid {
+    margin: 0 10px 10px;
+  }
+  .preview-scroll {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* /app on a computer: desktop downloads, pressed into the page like the install mark */
+.appshell-dl {
+  margin-top: 26px;
+  display: grid;
+  gap: 10px;
+}
+.appshell-dl .caps {
+  font-size: 11px;
+  color: #6c6861;
+}
+.dl-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.dl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-family: var(--type);
+  font-weight: 700;
+  font-size: 15px;
+  color: #2b2825;
+  text-decoration: none;
+  background: #f3f2ef;
+  box-shadow:
+    inset 0 2px 3px rgba(20, 19, 18, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 0 0 1px rgba(20, 19, 18, 0.06),
+    0 1px 0 #fff;
+  text-shadow: 0 1px 0 #fff;
+}
+.dl-btn:hover {
+  color: #141312;
+}
+
+/* inside the desktop app: the header doubles as the window's title bar */
+.is-desktop .site-head {
+  -webkit-app-region: drag;
+}
+.is-desktop .site-head a,
+.is-desktop .site-head button {
+  -webkit-app-region: no-drag;
+}
+/* macOS: clear the traffic lights */
+.is-darwin .site-head {
+  padding-left: calc(var(--gutter) + 64px);
+}
+
+/* landing: the paragraph is set in the paper's typewriter face */
+.site > .intro .intro-text {
+  font-family: var(--type);
+  font-size: clamp(16px, 1.2vw, 19px);
+  line-height: 1.65;
+  letter-spacing: 0;
+  max-width: 620px;
+}
+.site > .intro .intro-links {
+  gap: 60px;
+}

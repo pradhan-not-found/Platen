@@ -6,6 +6,7 @@ import { countWords } from "@/lib/words";
 import { LETTER, OFFSETS, TOTAL, charAt, typedText } from "@/lib/letter";
 import { PH, PW, drawCompose, drawLetter, layoutLetter, makePaperBase } from "@/lib/paper";
 import { letterLink, readLetterFromHash, slug, type SharedLetter } from "@/lib/share";
+import { makeStory, shareStory } from "@/lib/story";
 
 const KEY_ROWS = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
 const BAR_COUNT = 40;
@@ -158,7 +159,11 @@ export default function Typewriter({ blank = false }: { blank?: boolean }) {
       if (e.metaKey || e.ctrlKey || e.altKey || sendOpen || received) return;
       const t = e.target as HTMLElement | null;
       if (t && (t === inputRef.current || t.closest("input, textarea, select, [contenteditable='true']"))) return;
-      if (t && t.closest("button, a") && (e.key === " " || e.key === "Enter")) return;
+      // Enter still presses a focused button; Space always types (a clicked button keeps focus, so let go of it)
+      if (t && t.closest("button, a")) {
+        if (e.key === "Enter") return;
+        if (e.key === " ") (t as HTMLElement).blur();
+      }
       if (e.key.length === 1 || e.key === "Enter" || e.key === "Backspace") {
         e.preventDefault();
         type(e.key);
@@ -178,7 +183,16 @@ export default function Typewriter({ blank = false }: { blank?: boolean }) {
   /* ---- paper feed: keep the typing line at the platen ---- */
   useLayoutEffect(() => {
     const c = caretRef.current;
-    if (c) setFeed(c.offsetTop + c.offsetHeight);
+    if (!c) return;
+    // measure from the sheet itself: the jiggle wrapper sometimes becomes the offset parent mid-animation
+    const sheet = c.closest(".paper");
+    let y = c.offsetTop;
+    let el = c.offsetParent as HTMLElement | null;
+    while (el && el !== sheet) {
+      y += el.offsetTop;
+      el = el.offsetParent as HTMLElement | null;
+    }
+    setFeed(y + c.offsetHeight);
   }, [count, compose, mode, to, from]);
 
   /* ---- fit the machine to its panel ---- */
@@ -196,59 +210,31 @@ export default function Typewriter({ blank = false }: { blank?: boolean }) {
     return () => ro.disconnect();
   }, []);
 
-  /* ---- pointer tilt (lerped) ---- */
+  /* ---- keystroke settle: the machine never follows the pointer, it only answers the keys ---- */
   useEffect(() => {
-    const panel = panelRef.current;
     const stage = stageRef.current;
-    if (!panel || !stage || reduced.current) return;
-    let tx = 0,
-      ty = 0,
-      cx = 0,
-      cy = 0,
-      kick = 0,
-      active = false,
+    if (!stage || reduced.current) return;
+    let kick = 0,
       raf = 0;
-    const t0 = performance.now();
-    const onMove = (e: PointerEvent) => {
-      const r = panel.getBoundingClientRect();
-      tx = (e.clientX - r.left) / r.width - 0.5;
-      ty = (e.clientY - r.top) / r.height - 0.5;
-      active = true;
+    const loop = () => {
+      kick *= 0.8;
+      stage.style.setProperty("--kz", `${(-kick * 3).toFixed(2)}px`);
+      stage.style.setProperty("--rx", `${(8 + kick * 0.5).toFixed(3)}deg`);
+      raf = kick > 0.01 ? requestAnimationFrame(loop) : 0;
     };
-    const onLeave = () => {
-      tx = 0;
-      ty = 0;
-      active = false;
+    const bump = (n: number) => {
+      kick = Math.min(1.2, kick + n);
+      if (!raf) raf = requestAnimationFrame(loop);
     };
-    // every keystroke jolts the machine a touch, like a typebar striking the platen
     const onKey = (e: KeyboardEvent) => {
-      if (e.key.length === 1 || e.key === "Enter" || e.key === "Backspace") kick = Math.min(1.6, kick + (e.key === "Enter" ? 1.6 : 0.8));
+      if (e.key.length === 1 || e.key === "Backspace") bump(0.6);
+      else if (e.key === "Enter") bump(1.2);
     };
-    const onInput = () => {
-      kick = Math.min(1.6, kick + 0.8);
-    };
-    const loop = (now: number) => {
-      // when the pointer is away the machine breathes on a slow drift
-      const t = (now - t0) / 1000;
-      const ix = active ? tx : Math.sin(t * 0.35) * 0.22;
-      const iy = active ? ty : Math.sin(t * 0.27 + 1.3) * 0.14;
-      cx += (ix - cx) * 0.06;
-      cy += (iy - cy) * 0.06;
-      kick *= 0.82;
-      stage.style.setProperty("--ry", `${(cx * 24).toFixed(3)}deg`);
-      stage.style.setProperty("--rx", `${(9 - cy * 12 + kick * 1.4).toFixed(3)}deg`);
-      stage.style.setProperty("--kz", `${(-kick * 6).toFixed(2)}px`);
-      raf = requestAnimationFrame(loop);
-    };
+    const onInput = () => bump(0.6);
     window.addEventListener("keydown", onKey);
     document.addEventListener("input", onInput, true);
-    panel.addEventListener("pointermove", onMove);
-    panel.addEventListener("pointerleave", onLeave);
-    raf = requestAnimationFrame(loop);
     return () => {
       cancelAnimationFrame(raf);
-      panel.removeEventListener("pointermove", onMove);
-      panel.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("keydown", onKey);
       document.removeEventListener("input", onInput, true);
     };
@@ -304,6 +290,17 @@ export default function Typewriter({ blank = false }: { blank?: boolean }) {
     } catch {}
   };
   const downloadPng = () => {
+    // /write: save the clean paper card (no heading), the same image as the story
+    if (blank) {
+      const a = document.createElement("a");
+      makeStory({ text: sheetText(), from }).then((b) => {
+        a.href = URL.createObjectURL(b);
+        a.download = `platen-${slug(to ? `letter for ${to}` : "letter")}.png`;
+        a.click();
+        window.setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      });
+      return;
+    }
     const c = document.createElement("canvas");
     c.width = PW;
     c.height = PH;
@@ -319,6 +316,15 @@ export default function Typewriter({ blank = false }: { blank?: boolean }) {
       a.click();
       window.setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     }, "image/png");
+  };
+  const [storyBusy, setStoryBusy] = useState(false);
+  const shareAsStory = async () => {
+    setStoryBusy(true);
+    try {
+      await shareStory({ text: sheetText(), from, name: `platen-${slug(to ? `for ${to}` : "story")}` });
+    } finally {
+      setStoryBusy(false);
+    }
   };
   const openReceived = () => {
     if (!received) return;
@@ -362,8 +368,14 @@ export default function Typewriter({ blank = false }: { blank?: boolean }) {
   const words = useMemo(() => countWords(mode === "compose" ? compose : typedText(count)), [mode, compose, count]);
   const paperY = TYPE_LINE - feed - (done ? 40 : 0);
 
-  return (
+  const panel = (
     <section className="panel" ref={panelRef} id="machine" aria-label="Platen typewriter">
+      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden>
+        <filter id="ctl-ink" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="3" />
+          <feDisplacementMap in="SourceGraphic" scale="1.1" />
+        </filter>
+      </svg>
       <div className="scene" style={{ ["--s" as string]: scale }}>
         <div className="stage" ref={stageRef}>
           <div className="paper-window" style={{ height: WINDOW_H }}>
@@ -378,10 +390,12 @@ export default function Typewriter({ blank = false }: { blank?: boolean }) {
               }}
             >
               <div className={`paper-jiggle ${strike % 2 ? "j1" : "j2"}`}>
-                <header className="paper-head">
-                  <span>{header.left}</span>
-                  <span>{header.right}</span>
-                </header>
+                {!blank && (
+                  <header className="paper-head">
+                    <span>{header.left}</span>
+                    <span>{header.right}</span>
+                  </header>
+                )}
                 {/* a fresh sheet stands tall above the bail, like a real one just rolled in */}
                 {mode === "compose" && <div className="paper-lift" aria-hidden />}
                 <div className="paper-body">{body}</div>
@@ -458,12 +472,6 @@ export default function Typewriter({ blank = false }: { blank?: boolean }) {
 
 
       <div className="controls" role="toolbar" aria-label="Typewriter controls">
-          <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden>
-            <filter id="ctl-ink" x="-20%" y="-20%" width="140%" height="140%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="3" />
-              <feDisplacementMap in="SourceGraphic" scale="1.1" />
-            </filter>
-          </svg>
         <span className="ctl-words" aria-live="polite" aria-label={`${words} ${words === 1 ? "word" : "words"}`} title="Words">
           {words}
         </span>
@@ -475,9 +483,12 @@ export default function Typewriter({ blank = false }: { blank?: boolean }) {
             <Icon d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6" />
           )}
         </button>
-        <button className="ctl-icon ctl-send" onClick={() => setSendOpen(true)} aria-label="Share" title="Share">
-          <Icon d="M12 3v12M8 7l4-4 4 4M6 11H5v9h14v-9h-1" />
-        </button>
+        {/* on /write the send mark lives on the letter instead */}
+        {!blank && (
+          <button className="ctl-icon ctl-send" onClick={() => setSendOpen(true)} aria-label="Share" title="Share">
+            <Icon d="M12 3v12M8 7l4-4 4 4M6 11H5v9h14v-9h-1" />
+          </button>
+        )}
       </div>
 
       {received && (
@@ -530,6 +541,9 @@ export default function Typewriter({ blank = false }: { blank?: boolean }) {
               <button className="text-btn" onClick={copyLink}>
                 {copied ? "Copied" : "Copy link"}
               </button>
+              <button className="text-btn" onClick={shareAsStory} disabled={storyBusy}>
+                Share as story
+              </button>
               <button className="text-btn" onClick={downloadPng}>
                 Download sheet
               </button>
@@ -538,6 +552,28 @@ export default function Typewriter({ blank = false }: { blank?: boolean }) {
         </div>
       )}
     </section>
+  );
+
+  if (!blank) return panel;
+
+  /* /write: the machine (2) beside a live preview of the letter as it will arrive (1) */
+  const preview = sheetText();
+  return (
+    <div className="write-grid">
+      {panel}
+      <aside className="preview" aria-label="Your letter">
+        <div className="pc-tools">
+          <button className="pc-icon" onClick={() => setSendOpen(true)} aria-label="Send" title="Send">
+            <Icon d="M12 3v12M8 7l4-4 4 4M6 11H5v9h14v-9h-1" />
+          </button>
+        </div>
+        <div className="preview-scroll">
+          <div className="pc-body">{preview}</div>
+          {from.trim() && preview && <p className="pc-sign">— {from.trim()}</p>}
+        </div>
+        <span className="pc-mark" aria-label="platen." />
+      </aside>
+    </div>
   );
 }
 

@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { DOWNLOADS, desktopOS, isDesktopApp, type DesktopOS } from "@/lib/download";
 
 type BIPEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
 
 /**
- * "Get the app": installs the Platen PWA where the browser allows it,
- * shows Add-to-Home-Screen steps on iOS, and otherwise opens the app.
+ * "install": on a computer it downloads the Platen desktop app for that OS
+ * (no sign-up); on phones it installs the Platen PWA, or shows the
+ * Add-to-Home-Screen steps on iOS. Hidden inside the desktop app itself.
  */
 export default function InstallButton() {
   const deferred = useRef<BIPEvent | null>(null);
@@ -14,11 +16,16 @@ export default function InstallButton() {
   const [installed, setInstalled] = useState(false);
   const [tip, setTip] = useState(false);
   const [ios, setIos] = useState(false);
+  const [os, setOs] = useState<DesktopOS | null>(null);
+  const [inApp, setInApp] = useState(false);
 
   useEffect(() => {
     setIos(/iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
     setInstalled(window.matchMedia("(display-mode: standalone)").matches);
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+    setOs(desktopOS());
+    setInApp(isDesktopApp());
+    // the desktop app bundles every file already; the offline worker is only for browsers
+    if ("serviceWorker" in navigator && !isDesktopApp()) navigator.serviceWorker.register("/sw.js").catch(() => {});
     const onPrompt = (e: Event) => {
       e.preventDefault();
       deferred.current = e as BIPEvent;
@@ -37,6 +44,11 @@ export default function InstallButton() {
   }, []);
 
   const onClick = async () => {
+    // computers: start the desktop download straight away
+    if (os) {
+      window.location.href = DOWNLOADS[os].url;
+      return;
+    }
     if (deferred.current) {
       await deferred.current.prompt();
       const { outcome } = await deferred.current.userChoice;
@@ -52,9 +64,12 @@ export default function InstallButton() {
     window.location.href = "/app";
   };
 
+  if (inApp) return null;
+  const label = os ? `Download Platen for ${DOWNLOADS[os].label}` : installed ? "Open app" : canPrompt ? "Install" : "Get the app";
+
   return (
     <div className="install">
-      <button className="install-btn" onClick={onClick} aria-label={installed ? "Open app" : canPrompt ? "Install" : "Get the app"}>
+      <button className="install-btn" onClick={onClick} aria-label={label} title={label}>
         <svg className="install-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <defs>
             <filter id="install-ink" x="-20%" y="-20%" width="140%" height="140%">

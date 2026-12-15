@@ -4,7 +4,7 @@ import "./globals.css";
 
 // Paper type (typewriter serif with a true italic) and a sans-mono stand-in for
 // Courier Prime Sans until its licensed files are added to /public/fonts.
-const type = Courier_Prime({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-type" });
+const type = Courier_Prime({ subsets: ["latin"], weight: ["400", "700"], style: ["normal", "italic"], variable: "--font-type" });
 const label = Fragment_Mono({ subsets: ["latin"], weight: "400", variable: "--font-label" });
 
 export const metadata: Metadata = {

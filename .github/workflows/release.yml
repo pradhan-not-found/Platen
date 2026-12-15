@@ -1,0 +1,79 @@
+# Builds the Platen desktop app for macOS, Windows and Linux and publishes it
+# to a GitHub release. The site's "install" button links straight to these files,
+# so a click starts the download. Runs on every version tag (v1.2.0, …).
+name: Release desktop app
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            desktop/package-lock.json
+
+      - name: Export the site
+        run: |
+          npm ci
+          PLATEN_EXPORT=1 npx next build
+          rm -rf desktop/site
+          cp -R .next-export desktop/site
+
+      - name: Version from tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        working-directory: desktop
+        run: npm pkg set version="${GITHUB_REF_NAME#v}"
+
+      - name: Build the app
+        working-directory: desktop
+        run: |
+          npm ci
+          npx electron-builder --publish never
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: platen-${{ matrix.os }}
+          path: |
+            desktop/dist/Platen-mac.dmg
+            desktop/dist/Platen-Setup.exe
+            desktop/dist/Platen-linux.AppImage
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: Platen ${{ github.ref_name }}
+          generate_release_notes: true
+          files: dist/*

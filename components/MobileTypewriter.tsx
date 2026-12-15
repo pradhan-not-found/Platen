@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTypeSound } from "@/lib/useTypeSound";
 import { countWords } from "@/lib/words";
+import { isDesktopApp } from "@/lib/download";
+import { shareStory } from "@/lib/story";
 import "./mobile.css";
 
 const LIMIT = 3000;
@@ -39,7 +41,8 @@ export default function MobileTypewriter({ framed = false }: { framed?: boolean 
     } catch {}
     setReady(true);
     if (!window.matchMedia("(pointer: coarse)").matches) inputRef.current?.focus();
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+    // the desktop app bundles every file already; the offline worker is only for browsers
+    if ("serviceWorker" in navigator && !isDesktopApp()) navigator.serviceWorker.register("/sw.js").catch(() => {});
   }, []);
   useEffect(() => {
     if (ready) localStorage.setItem(STORE, text);
@@ -82,16 +85,17 @@ export default function MobileTypewriter({ framed = false }: { framed?: boolean 
     [bell, click],
   );
 
+  // share as a story card: textured paper, the words centred in type, "platen." at the foot
   const share = async () => {
     const body = text.trim();
     if (!body) return flash("Nothing typed yet");
+    flash("Making your card…");
     try {
-      if (navigator.share) await navigator.share({ title: "Platen", text: body });
-      else {
-        await navigator.clipboard.writeText(body);
-        flash("Copied to clipboard");
-      }
-    } catch {}
+      const r = await shareStory({ text: body, name: "platen-story" });
+      if (r === "downloaded") flash("Saved as an image");
+    } catch {
+      flash("Couldn't make the card");
+    }
   };
   const flash = (m: string) => {
     setToast(m);

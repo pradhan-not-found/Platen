@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import QRCode from "qrcode";
 import MobileTypewriter from "./MobileTypewriter";
 import Logo from "./Logo";
+import { DOWNLOADS } from "@/lib/download";
 import InstallButton from "./InstallButton";
 
 /**
@@ -58,6 +59,20 @@ export default function AppShell() {
                 Opens Platen full-screen. On iPhone, tap Share then Add to Home Screen; on Android, tap Install.
               </p>
             </div>
+          </div>
+          <div className="appshell-dl">
+            <p className="caps">On a computer</p>
+            <div className="dl-row">
+              {(Object.keys(DOWNLOADS) as (keyof typeof DOWNLOADS)[]).map((k) => (
+                <a key={k} className="dl-btn" href={DOWNLOADS[k].url}>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M12 3.5v11M7 10l5 5 5-5M4.5 20h15" />
+                  </svg>
+                  {DOWNLOADS[k].label}
+                </a>
+              ))}
+            </div>
+            <p className="appshell-small">Free, no sign-up. The app updates itself when a new version is out.</p>
           </div>
         </div>
 
