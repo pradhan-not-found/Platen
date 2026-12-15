@@ -2439,3 +2439,83 @@ a,
   user-select: none;
   -webkit-touch-callout: none;
 }
+
+/* ================================================================
+   Keys, true to a real machine: a chrome ring clamping a glass dome
+   over a cream legend, each riding on a steel key lever.
+   ================================================================ */
+.key::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 40px;
+  width: 6px;
+  height: 120px;
+  margin-left: -3px;
+  z-index: -1;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #26292d, #9aa1a8 40%, #e3e7ea 50%, #6c737a 62%, #1d1f22);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+}
+.key-space::after { display: none; }
+.key-cap {
+  z-index: 1;
+  font-family: var(--type);
+  font-size: 15px;
+  font-weight: 700;
+  color: #1b1c1e;
+  text-shadow: 0 0.5px 0 rgba(255, 255, 255, 0.6);
+  background:
+    radial-gradient(46% 30% at 42% 26%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 72%),
+    radial-gradient(closest-side, rgba(0, 0, 0, 0) 78%, rgba(60, 50, 30, 0.22) 96%),
+    radial-gradient(closest-side, #fbf8f0 0%, #f1ecdf 70%, #ddd5c2 100%);
+  box-shadow:
+    inset 0 0 0 4px #e9edf0,
+    inset 0 0 0 5px #7d858d,
+    inset 0 2px 0 5px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 0 5px #50575e,
+    inset 0 0 0 7px rgba(0, 0, 0, 0.18),
+    inset 0 -6px 8px rgba(60, 50, 30, 0.18),
+    0 0 0 1px #3a3f44,
+    0 2px 0 #9aa1a8,
+    0 4px 0 #5a6168,
+    0 6px 0 #2e3236,
+    0 11px 9px rgba(0, 0, 0, 0.6);
+}
+.key.is-down .key-cap {
+  box-shadow:
+    inset 0 0 0 4px #e9edf0,
+    inset 0 0 0 5px #7d858d,
+    inset 0 2px 0 5px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 0 5px #50575e,
+    inset 0 0 0 7px rgba(0, 0, 0, 0.18),
+    inset 0 -6px 8px rgba(60, 50, 30, 0.18),
+    0 0 0 1px #3a3f44,
+    0 1px 0 #9aa1a8,
+    0 2px 0 #2e3236,
+    0 4px 4px rgba(0, 0, 0, 0.55);
+}
+/* the space bar: a long chrome bar, not a key */
+.key-space .key-cap {
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #e3e7eb 22%, #9aa1a8 50%, #50565c 58%, #b9bfc5 82%, #eef1f3 100%);
+  box-shadow:
+    0 0 0 1px #33373b,
+    0 3px 0 #4a5056,
+    0 9px 8px rgba(0, 0, 0, 0.55);
+}
+.key-space.is-down .key-cap {
+  box-shadow: 0 0 0 1px #33373b, 0 1px 0 #4a5056, 0 3px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* nameplate: polished chrome letters with a crisp bevel */
+.brand {
+  font-weight: 700;
+  background: linear-gradient(180deg, #ffffff 0%, #eef2f5 40%, #a9b1b9 52%, #8a929a 56%, #d3d9de 80%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 0.9px rgba(28, 48, 70, 0.75);
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.85)) drop-shadow(0 2px 2px rgba(20, 40, 60, 0.45));
+}
+.keywell { z-index: 0; }
