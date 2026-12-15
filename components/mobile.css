@@ -459,3 +459,191 @@ body:has(.m-app) {
 body:has(.m-app.is-light) {
   background: #e9e4da;
 }
+
+/* ================================================================
+   Sleek pass: quieter chrome, finer type, softer lamp (after 720p.mp4)
+   ================================================================ */
+.m-app { --m-bg: #171717; }
+.m-top { justify-content: flex-start; height: 58px; padding: 0 12px; }
+.m-count { margin-left: auto; margin-right: 4px; font-size: 9.5px; letter-spacing: 0.12em; gap: 0; }
+.m-count > span:first-child, .m-count .m-dot { display: none; }
+.m-icon svg, .m-round svg { width: 18px; height: 18px; stroke-width: 1.4; }
+
+.m-sheet {
+  inset: 30px 0 0;
+  border-radius: 64px 64px 0 0 / 54px 54px 0 0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 0 60px rgba(0, 0, 0, 0.35);
+}
+.is-light .m-sheet { box-shadow: inset 0 1px 0 #fff, inset 0 0 50px rgba(90, 70, 40, 0.12); }
+.m-sheet::after {
+  /* faint flecks in the stock */
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(1px 1px at 18% 22%, rgba(0,0,0,.5), transparent 60%),
+    radial-gradient(1px 1px at 72% 14%, rgba(0,0,0,.45), transparent 60%),
+    radial-gradient(1.2px 1.2px at 88% 41%, rgba(0,0,0,.4), transparent 60%),
+    radial-gradient(1px 1px at 34% 78%, rgba(0,0,0,.4), transparent 60%),
+    radial-gradient(1px 1px at 61% 88%, rgba(0,0,0,.35), transparent 60%);
+}
+
+.m-beam {
+  filter: blur(10px);
+  background:
+    radial-gradient(ellipse 14% 26% at 50% 100%, rgba(255, 251, 240, 1), rgba(255, 251, 240, 0) 100%),
+    radial-gradient(ellipse 52% 100% at 50% 100%, rgba(255, 242, 214, 0.95) 0%, rgba(238, 222, 190, 0.62) 32%, rgba(214, 196, 160, 0.22) 60%, rgba(200, 180, 140, 0) 86%);
+}
+
+.m-prompt { font-size: 9.5px; letter-spacing: 0.1em; top: 20%; }
+.m-text {
+  left: 26px;
+  right: 26px;
+  font-size: 15.5px;
+  line-height: 1.34;
+  letter-spacing: 0.01em;
+  bottom: calc(100% - var(--rod-y) + 44px);
+}
+.is-dark .m-text {
+  color: #1a1917;
+  text-shadow:
+    0 0 0.4px rgba(0, 0, 0, 0.9),
+    0.3px 0 0.6px rgba(0, 0, 0, 0.45),
+    0 0 2px rgba(0, 0, 0, 0.12);
+}
+
+/* dials: hairline, quiet */
+.m-dials { gap: 14px; padding: 10px 14px 16px; }
+.m-dial { gap: 6px; }
+.m-dial-row { font-size: 8.5px; letter-spacing: 0.14em; }
+.m-dial input {
+  height: 16px;
+  background:
+    repeating-linear-gradient(90deg, var(--m-fg-2) 0 1px, transparent 1px 12.5%) 0 50% / 100% 5px no-repeat,
+    linear-gradient(var(--m-fg-2), var(--m-fg-2)) 0 50% / 100% 1px no-repeat;
+}
+.m-dial input::-webkit-slider-thumb {
+  width: 6px; height: 14px; border-radius: 1.5px;
+  background: linear-gradient(90deg, #8f8b83, #f4f1ea 45%, #b9b5ac);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7), inset 0 0 0 0.5px rgba(0, 0, 0, 0.3);
+}
+.m-dial input::-moz-range-thumb { width: 6px; height: 14px; }
+.m-round { width: 34px; height: 34px; }
+
+/* ================================================================
+   3D rod + carriage (after 720p.mp4): steel cylinder, olive capsule,
+   riveted collar
+   ================================================================ */
+.m-rod {
+  height: 18px;
+  margin-top: -9px;
+  background:
+    linear-gradient(180deg,
+      #07080a 0%, #1c1f23 10%, #3b4047 24%, #7d848c 33%, #a9b0b7 36%, #5b6168 44%,
+      #2c3035 62%, #15171a 82%, #050607 100%);
+  box-shadow:
+    0 9px 12px -2px rgba(0, 0, 0, 0.55),
+    0 3px 4px rgba(0, 0, 0, 0.35);
+}
+.is-light .m-rod { box-shadow: 0 9px 14px -3px rgba(40, 30, 15, 0.45), 0 3px 4px rgba(40, 30, 15, 0.25); }
+.m-rod::before,
+.m-rod::after {
+  top: -4px;
+  width: 15px;
+  height: 26px;
+  border-radius: 3px;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.55), rgba(255,255,255,.08) 40%, rgba(0,0,0,.5)),
+    linear-gradient(180deg, #08090a 0%, #2a2e33 18%, #6d737a 32%, #2f3338 50%, #121416 80%, #040505 100%);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.55), inset 0 0 0 0.5px rgba(255,255,255,.06);
+}
+.m-rod::before { left: 2px; }
+.m-rod::after { right: 2px; }
+
+.m-box {
+  left: -24px;
+  top: -19px;
+  width: 70px;
+  height: 38px;
+  gap: 5px;
+  padding-left: 12px;
+  border-radius: 19px 4px 4px 19px / 19px 4px 4px 19px;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    radial-gradient(ellipse 30% 70% at 8% 50%, rgba(0,0,0,.35), transparent 70%),
+    linear-gradient(180deg,
+      #1e2217 0%, #4a5339 12%, #7d8a63 26%, #a6b287 33%, #7b875f 42%,
+      #5a6545 62%, #3c4430 82%, #1b1f14 100%);
+  box-shadow:
+    0 10px 14px -4px rgba(0, 0, 0, 0.6),
+    0 2px 3px rgba(0, 0, 0, 0.4);
+}
+.m-box::before {
+  /* collar: riveted steel band */
+  content: "";
+  position: absolute;
+  left: auto;
+  right: -4px;
+  bottom: auto;
+  top: -3px;
+  width: 20px;
+  height: 44px;
+  border-radius: 3px;
+  background:
+    radial-gradient(circle at 50% 50%, #e3e6dd 0 0.7px, #6f7465 1.1px, #23261d 1.8px, transparent 2.2px) 2px 2px / 5px 5px repeat-y,
+    radial-gradient(circle at 50% 50%, #e3e6dd 0 0.7px, #6f7465 1.1px, #23261d 1.8px, transparent 2.2px) 13px 2px / 5px 5px repeat-y,
+    linear-gradient(90deg, rgba(0,0,0,.45), rgba(255,255,255,.12) 45%, rgba(0,0,0,.5)),
+    linear-gradient(180deg,
+      #1d2019 0%, #4c5243 12%, #8f977f 26%, #c3c9b2 33%, #8a927a 42%,
+      #5c6352 62%, #3a3f33 82%, #181a14 100%);
+  box-shadow:
+    -1px 0 0 rgba(0,0,0,.55),
+    0 8px 12px -4px rgba(0, 0, 0, 0.6);
+}
+.m-box::after {
+  /* bolts top and bottom of the collar */
+  right: 2px;
+  top: -8px;
+  width: 8px;
+  height: 54px;
+  border-radius: 0;
+  background:
+    linear-gradient(180deg, #a9ae9c, #4a4e42) 0 0 / 8px 5px no-repeat,
+    linear-gradient(180deg, #8d9280, #2a2c25) 0 100% / 8px 5px no-repeat;
+  box-shadow: none;
+}
+.led {
+  width: 5.5px;
+  height: 5.5px;
+  background: radial-gradient(circle at 40% 35%, #3a3a36, #050505 70%);
+  box-shadow: inset 0 0.5px 1px rgba(0,0,0,.9), 0 0.5px 0 rgba(255,255,255,.18);
+}
+.led-g { background: radial-gradient(circle at 40% 35%, #b6ff9c, #3fbf2c 45%, #1d5a14 90%); box-shadow: 0 0 5px rgba(110, 255, 80, 0.55), 0 0.5px 0 rgba(255,255,255,.2); }
+.led-o { background: radial-gradient(circle at 40% 35%, #ffd2a0, #e9822e 45%, #7a3a0c 90%); box-shadow: 0 0 6px rgba(255, 150, 60, 0.6), 0 0.5px 0 rgba(255,255,255,.2); }
+
+/* type hammer: round steel stem, T head */
+.m-hammer {
+  left: -12px;
+  top: -46px;
+  width: 4px;
+  height: 28px;
+  background: linear-gradient(90deg, #121211, #6e6f6a 40%, #2a2a28 75%, #0d0d0c);
+}
+.m-hammer::before {
+  left: -9px;
+  top: -4px;
+  width: 22px;
+  height: 7px;
+  border-radius: 1.5px;
+  background: linear-gradient(180deg, #8b8c86 0%, #3a3a37 45%, #121211 100%);
+  box-shadow: 0 2px 3px rgba(0,0,0,.45);
+}
+.m-spark { left: 40px; top: -18px; height: 36px; }
+.m-text { right: 66px; }
+@media (max-width: 360px) {
+  .m-dials { gap: 8px; padding-left: 10px; padding-right: 10px; }
+  .m-dial-row span:last-child { display: none; }
+}

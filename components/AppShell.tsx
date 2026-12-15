@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import QRCode from "qrcode";
 import MobileTypewriter from "./MobileTypewriter";
-import Logo from "./Logo";
 import { DOWNLOADS } from "@/lib/download";
 import InstallButton from "./InstallButton";
 
@@ -15,6 +14,25 @@ export default function AppShell() {
   const [view, setView] = useState<"phone" | "desktop" | null>(null);
   const [framed, setFramed] = useState(false);
   const [qr, setQr] = useState("");
+  const screenRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLIFrameElement>(null);
+
+  // Render the preview at a real phone width (390px) and scale it into the frame,
+  // so the app inside looks exactly as it does on a phone.
+  useEffect(() => {
+    const el = screenRef.current, f = frameRef.current;
+    if (!el || !f) return;
+    const fit = () => {
+      const k = el.clientWidth / 390;
+      f.style.width = "390px";
+      f.style.height = `${el.clientHeight / k}px`;
+      f.style.transform = `scale(${k})`;
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [view]);
 
   useEffect(() => {
     const framed = new URLSearchParams(window.location.search).has("frame");
@@ -44,41 +62,38 @@ export default function AppShell() {
 
       <section className="appshell-body">
         <div className="appshell-copy">
-          <Logo />
           <p className="caps appshell-eyebrow">The app</p>
           <h1>A typewriter that lives in your pocket.</h1>
-          <p className="appshell-text">
-            One page, three thousand characters, and a lamp to write by. Platen is made for your phone: scan the code to
-            open it, then add it to your home screen.
-          </p>
-          <div className="appshell-qr">
-            <div className="qr" aria-label="QR code to open Platen on your phone" dangerouslySetInnerHTML={{ __html: qr }} />
-            <div>
-              <p className="caps">Scan with your phone</p>
-              <p className="appshell-small">
-                Opens Platen full-screen. On iPhone, tap Share then Add to Home Screen; on Android, tap Install.
-              </p>
+          <p className="appshell-text">One page, three thousand characters and a lamp to write by. Free, with no account.</p>
+
+          <div className="appshell-ways">
+            <div className="appshell-way">
+              <div className="qr" aria-label="QR code to open Platen on your phone" dangerouslySetInnerHTML={{ __html: qr }} />
+              <div>
+                <p className="caps">On your phone</p>
+                <p className="appshell-small">Scan to open it, then add it to your home screen.</p>
+              </div>
             </div>
-          </div>
-          <div className="appshell-dl">
-            <p className="caps">On a computer</p>
-            <div className="dl-row">
-              {(Object.keys(DOWNLOADS) as (keyof typeof DOWNLOADS)[]).map((k) => (
-                <a key={k} className="dl-btn" href={DOWNLOADS[k].url}>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="M12 3.5v11M7 10l5 5 5-5M4.5 20h15" />
-                  </svg>
-                  {DOWNLOADS[k].label}
-                </a>
-              ))}
+            <div className="appshell-way appshell-dl">
+              <p className="caps">On your computer</p>
+              <div className="dl-row">
+                {(Object.keys(DOWNLOADS) as (keyof typeof DOWNLOADS)[]).map((k) => (
+                  <a key={k} className="dl-btn" href={DOWNLOADS[k].url}>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d="M12 3.5v11M7 10l5 5 5-5M4.5 20h15" />
+                    </svg>
+                    {DOWNLOADS[k].label}
+                  </a>
+                ))}
+              </div>
+              <p className="appshell-small">Updates itself when a new version is out.</p>
             </div>
-            <p className="appshell-small">Free, no sign-up. The app updates itself when a new version is out.</p>
           </div>
         </div>
 
         <div className="phone" aria-label="Live preview of the Platen app">
-          <div className="phone-screen">
-            <iframe src="/app?frame=1" title="Platen app preview" />
+          <div className="phone-screen" ref={screenRef}>
+            <iframe ref={frameRef} src="/app?frame=1" title="Platen app preview" />
           </div>
           <span className="phone-island" />
           <span className="phone-btn phone-btn-a" />
