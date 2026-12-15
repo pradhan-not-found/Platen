@@ -2003,14 +2003,33 @@ body {
   padding-left: calc(var(--gutter) + 64px);
 }
 
-/* landing: the paragraph is set in the paper's typewriter face */
-.site > .intro .intro-text {
-  font-family: var(--type);
-  font-size: clamp(16px, 1.2vw, 19px);
-  line-height: 1.65;
-  letter-spacing: 0;
-  max-width: 620px;
-}
 .site > .intro .intro-links {
   gap: 60px;
+}
+
+/* the landing drawing, inked in red */
+.logo-red {
+  display: block;
+  background: var(--red);
+  -webkit-mask: url(/typewriter.png) center / contain no-repeat;
+  mask: url(/typewriter.png) center / contain no-repeat;
+}
+
+/* letters are written in the same face as the landing paragraph */
+.paper-body p,
+.paper-body .tw-compose,
+.pc-body,
+.pc-sign {
+  font-family: var(--text);
+  font-style: normal;
+  letter-spacing: 0;
+}
+.paper-body .tw-compose {
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.pc-body,
+.pc-sign {
+  font-size: 16px;
+  line-height: 1.6;
 }

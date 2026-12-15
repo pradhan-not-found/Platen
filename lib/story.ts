@@ -10,9 +10,10 @@ export const SH = 1920;
 const PAPER = "#f1ece1";
 const INK = "#1b1917";
 
+/** The letter face: the same serif as the landing paragraph (var(--text)). */
 function typeFamily() {
-  const v = getComputedStyle(document.documentElement).getPropertyValue("--font-type").trim();
-  return `${v ? `${v}, ` : ""}"Courier Prime", "Courier New", monospace`;
+  const v = getComputedStyle(document.documentElement).getPropertyValue("--text").trim();
+  return v || `"Martina Plantijn", "Iowan Old Style", Georgia, serif`;
 }
 
 let markImg: Promise<HTMLImageElement> | null = null;
@@ -136,15 +137,15 @@ export async function makeStory({ text, from }: { text: string; from?: string })
   // largest size that fits the words in the middle of the sheet
   const maxW = SW - 220;
   const maxH = SH - 760;
-  let size = 76;
+  let size = 84;
   let lines: string[] = [];
   for (; size >= 26; size -= 2) {
-    g.font = `700 ${size}px ${fam}`;
+    g.font = `400 ${size}px ${fam}`;
     lines = wrap(g, body, maxW);
     if (lines.length * size * 1.42 <= maxH) break;
   }
   const lh = size * 1.42;
-  g.font = `700 ${size}px ${fam}`;
+  g.font = `400 ${size}px ${fam}`;
   g.fillStyle = INK;
   g.textBaseline = "middle";
   const top = SH / 2 - 60 - ((lines.length - 1) * lh) / 2;
