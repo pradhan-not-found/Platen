@@ -20,7 +20,9 @@ export default function Home() {
           to someone who will watch it type itself out, the way it was written.
         </p>
         <div className="intro-links">
-          <a href="/write">Write a letter</a>
+          <a href="/write" className="engrave" aria-label="Write a letter" style={{ ["--wm" as string]: "url(/write-a-letter.png)", width: 163 }}>
+                <span className="engrave-ink" />
+              </a>
           <a href="/app">Get the app</a>
         </div>
       </section>

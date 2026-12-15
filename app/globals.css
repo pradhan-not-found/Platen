@@ -1711,3 +1711,54 @@ body {
 .install-btn:hover .engrave-ink {
   background: #141312;
 }
+
+/* any engraved lettering image: set --wm and a width; height matches the nav type */
+.engrave {
+  position: relative;
+  display: block;
+  flex: none;
+  height: 17.5px;
+  border: 0;
+  text-decoration: none;
+}
+.engrave .engrave-ink,
+.engrave::before,
+.engrave::after {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.engrave .engrave-ink {
+  background: linear-gradient(180deg, #2a2724 0%, #45413c 100%);
+  -webkit-mask: var(--wm) center / contain no-repeat;
+  mask: var(--wm) center / contain no-repeat;
+}
+.engrave::after {
+  content: "";
+  background: #fff;
+  -webkit-mask: var(--wm) center calc(50% + 1px) / contain no-repeat, var(--wm) center / contain no-repeat;
+  -webkit-mask-composite: source-out;
+  mask: var(--wm) center calc(50% + 1px) / contain no-repeat, var(--wm) center / contain no-repeat;
+  mask-composite: subtract;
+}
+.engrave::before {
+  content: "";
+  z-index: 1;
+  background: #000;
+  opacity: 0.7;
+  -webkit-mask: var(--wm) center / contain no-repeat, var(--wm) center calc(50% + 1.2px) / contain no-repeat;
+  -webkit-mask-composite: source-out;
+  mask: var(--wm) center / contain no-repeat, var(--wm) center calc(50% + 1.2px) / contain no-repeat;
+  mask-composite: subtract;
+}
+.engrave:hover .engrave-ink {
+  background: #141312;
+}
+.intro-links {
+  align-items: center;
+}
+.intro-links a.engrave {
+  padding: 0;
+  border: 0;
+  background: none;
+}
