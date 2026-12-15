@@ -20,10 +20,10 @@ export default function Home() {
           so the person you write to sees each word arrive, one letter at a time.
         </p>
         <div className="intro-links">
-          <a href="/write" className="engrave" aria-label="Write a letter" style={{ ["--wm" as string]: "url(/write-a-letter.png)", width: 150, height: 16.1 }}>
+          <a href="/write" className="engrave" aria-label="Write a letter" style={{ ["--wm" as string]: "url(/write-a-letter.png)", width: 151.8, height: 19.3 }}>
                 <span className="engrave-ink" />
               </a>
-          <a href="/app" className="engrave" aria-label="Get the app" style={{ ["--wm" as string]: "url(/get-the-app.png)", width: 108, height: 18.3 }}>
+          <a href="/app" className="engrave" aria-label="Get the app" style={{ ["--wm" as string]: "url(/get-the-app.png)", width: 109.6, height: 22.1 }}>
                 <span className="engrave-ink" />
               </a>
         </div>

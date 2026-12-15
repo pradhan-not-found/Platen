@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTypeSound } from "@/lib/useTypeSound";
-import { isDesktopApp } from "@/lib/download";
 import { shareStory } from "@/lib/story";
 import "./mobile.css";
 
@@ -39,8 +38,7 @@ export default function MobileTypewriter({ framed = false }: { framed?: boolean 
       if (p) setPrefs({ ...DEFAULTS, ...JSON.parse(p) });
     } catch {}
     setReady(true);
-    // the desktop app bundles every file already; the offline worker is only for browsers
-    if ("serviceWorker" in navigator && !isDesktopApp()) navigator.serviceWorker.register("/sw.js").catch(() => {});
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
   }, []);
   useEffect(() => {
     if (ready) localStorage.setItem(STORE, text);

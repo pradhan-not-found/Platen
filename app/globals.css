@@ -1990,19 +1990,6 @@ body {
   color: #141312;
 }
 
-/* inside the desktop app: the header doubles as the window's title bar */
-.is-desktop .site-head {
-  -webkit-app-region: drag;
-}
-.is-desktop .site-head a,
-.is-desktop .site-head button {
-  -webkit-app-region: no-drag;
-}
-/* macOS: clear the traffic lights */
-.is-darwin .site-head {
-  padding-left: calc(var(--gutter) + 64px);
-}
-
 .site > .intro .intro-links {
   gap: 60px;
 }
@@ -2409,3 +2396,21 @@ body {
   color: var(--red);
   text-shadow: 0 0 0.6px rgba(120, 0, 0, 0.6), 0.5px 0.4px 0 rgba(120, 0, 0, 0.25);
 }
+
+/* send panel: four equal text links on a tidy 2 x 2 grid, flush with the text above */
+.send-actions {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  justify-content: start;
+  gap: 4px 36px;
+  margin-top: 6px;
+}
+.send-actions .text-btn {
+  height: 36px;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.send-actions .text-btn:hover { opacity: 0.55; }
+.send-actions .text-btn:disabled { opacity: 0.35; cursor: default; }

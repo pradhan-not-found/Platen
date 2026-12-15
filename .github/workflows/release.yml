@@ -1,7 +1,7 @@
-# Builds the Platen desktop app for macOS, Windows and Linux, and the Android
-# app, and publishes them to a GitHub release. The site's "install" button links straight to these files,
-# so a click starts the download. Runs on every version tag (v1.2.0, …).
-name: Release desktop app
+# Builds the Platen Android app and publishes it to a GitHub release, where the
+# site's Android link points. iPhone installs from Safari (Add to Home Screen).
+# Runs on every version tag (v1.2.0, …).
+name: Release
 
 on:
   push:
@@ -12,61 +12,6 @@ permissions:
   contents: write
 
 jobs:
-  build:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-latest, windows-latest, ubuntu-latest]
-    runs-on: ${{ matrix.os }}
-    defaults:
-      run:
-        shell: bash
-    env:
-      CSC_IDENTITY_AUTO_DISCOVERY: "false"
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            desktop/package-lock.json
-
-      - name: Export the site
-        run: |
-          npm ci
-          PLATEN_EXPORT=1 npx next build
-          rm -rf desktop/site
-          cp -R .next-export desktop/site
-
-      - name: Version from tag
-        if: startsWith(github.ref, 'refs/tags/v')
-        working-directory: desktop
-        run: npm pkg set version="${GITHUB_REF_NAME#v}"
-
-      - name: Install app dependencies
-        working-directory: desktop
-        run: |
-          npm ci > ../ci.log 2>&1 || { echo "::error title=npm ci::$(tail -n 25 ../ci.log | tr '\n' ' ')"; exit 1; }
-
-      - name: Build the app
-        working-directory: desktop
-        run: |
-          npx electron-builder --publish never > ../build.log 2>&1 || { echo "::error title=electron-builder::$(grep -vE 'downloaded|searching for node|no node modules|traversal' ../build.log | tail -n 10 | tr '\n' ' ')"; exit 1; }
-          ls -la dist
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: platen-${{ matrix.os }}
-          path: |
-            desktop/dist/Platen-mac.dmg
-            desktop/dist/Platen-Setup.exe
-            desktop/dist/Platen-linux.AppImage
-          if-no-files-found: error
-
   android:
     runs-on: ubuntu-latest
     steps:
@@ -124,7 +69,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    needs: [build, android]
+    needs: android
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/v')
     steps:

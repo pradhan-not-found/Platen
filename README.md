@@ -9,7 +9,5 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/pradhan-not-found/Platen/releases/latest/download/Platen-mac.dmg"><img src="https://img.shields.io/badge/macOS-download-1b1917?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS"></a>
-  <a href="https://github.com/pradhan-not-found/Platen/releases/latest/download/Platen-Setup.exe"><img src="https://img.shields.io/badge/Windows-download-1b1917?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows"></a>
-  <a href="https://github.com/pradhan-not-found/Platen/releases/latest/download/Platen-linux.AppImage"><img src="https://img.shields.io/badge/Linux-download-1b1917?style=for-the-badge&logo=linux&logoColor=white" alt="Download for Linux"></a>
+  <a href="https://github.com/pradhan-not-found/Platen/releases/latest/download/Platen-android.apk"><img src="https://img.shields.io/badge/Android-download-1b1917?style=for-the-badge&logo=android&logoColor=white" alt="Download for Android"></a>
 </p>

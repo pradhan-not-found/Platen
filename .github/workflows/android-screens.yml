@@ -4,7 +4,7 @@ name: Android screenshots
 
 on:
   workflow_run:
-    workflows: ["Release desktop app"]
+    workflows: ["Release"]
     types: [completed]
   workflow_dispatch:
 

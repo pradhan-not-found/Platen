@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useTypeSound } from "@/lib/useTypeSound";
 import { countWords } from "@/lib/words";
 import { LETTER, OFFSETS, TOTAL, charAt, typedText } from "@/lib/letter";
@@ -516,7 +517,8 @@ export default function Typewriter({ blank = false }: { blank?: boolean }) {
         </div>
       )}
 
-      {sendOpen && (
+      {sendOpen &&
+        createPortal(
         <div className="overlay" onClick={() => setSendOpen(false)}>
           <div className="card send" role="dialog" aria-label="Send this letter" onClick={(e) => e.stopPropagation()}>
             <header className="send-head">
@@ -535,7 +537,7 @@ export default function Typewriter({ blank = false }: { blank?: boolean }) {
             </label>
             <p className="card-note">They open the link and watch your letter type itself out, key by key. The words live only inside the link.</p>
             <div className="send-actions">
-              <button className="glass-btn" onClick={shareLink}>
+              <button className="text-btn" onClick={shareLink}>
                 Share link
               </button>
               <button className="text-btn" onClick={copyLink}>
@@ -549,8 +551,9 @@ export default function Typewriter({ blank = false }: { blank?: boolean }) {
               </button>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body,
+        )}
     </section>
   );
 

@@ -22,7 +22,7 @@ export default function NotFound() {
           <Link href="/" className="engrave" aria-label="Back to Platen" style={{ ["--wm" as string]: "url(/wordmark.png)", width: 70, height: 18.4 }}>
             <span className="engrave-ink" />
           </Link>
-          <Link href="/write" className="engrave" aria-label="Write a letter" style={{ ["--wm" as string]: "url(/write-a-letter.png)", width: 150, height: 16.1 }}>
+          <Link href="/write" className="engrave" aria-label="Write a letter" style={{ ["--wm" as string]: "url(/write-a-letter.png)", width: 151.8, height: 19.3 }}>
             <span className="engrave-ink" />
           </Link>
         </div>
