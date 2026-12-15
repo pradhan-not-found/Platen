@@ -201,9 +201,18 @@ export default function MobileTypewriter() {
 
       <main
         className="m-stage"
-        onPointerDown={() => {
+        /* The sheet isn't focusable, so a tap's default action would move focus
+           off the hidden textarea and drop the keyboard right after it opens.
+           Cancel that default, and focus inside the tap itself so phones
+           (iOS especially) treat it as a user gesture and keep the keyboard. */
+        onMouseDown={(e) => e.preventDefault()}
+        onPointerDown={(e) => {
           ensure();
-          window.setTimeout(() => inputRef.current?.focus(), 0);
+          if (e.pointerType === "mouse") e.preventDefault();
+          inputRef.current?.focus({ preventScroll: true });
+        }}
+        onClick={() => {
+          if (document.activeElement !== inputRef.current) inputRef.current?.focus({ preventScroll: true });
         }}
       >
         <div className="m-sheet">
