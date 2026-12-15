@@ -1609,18 +1609,13 @@ body {
     0 -1px 0 rgba(20, 19, 18, 0.04);
 }
 
-/* wordmark: the inked typewriter engraved into a round well, beside the spaced caps */
+/* wordmark: the "platen" lettering set inside an engraved well, the twin of Install */
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-}
-.wordmark-well {
-  width: 44px;
   height: 44px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
+  padding: 0 22px;
+  border-radius: 999px;
   background:
     linear-gradient(180deg, rgba(20, 19, 18, 0.07) 0%, rgba(20, 19, 18, 0.025) 45%, rgba(255, 255, 255, 0.4) 100%),
     #f3f2ef;
@@ -1629,13 +1624,14 @@ body {
     inset 0 1px 1px rgba(20, 19, 18, 0.12),
     inset 0 -1px 0 rgba(255, 255, 255, 0.9),
     inset 0 0 0 1px rgba(20, 19, 18, 0.06),
-    0 1px 0 #fff;
+    0 1px 0 #fff,
+    0 -1px 0 rgba(20, 19, 18, 0.04);
 }
-.wordmark-logo {
-  width: 30px;
-  height: auto;
+.wordmark-type {
   display: block;
-  /* pressed into the surface: soft ink, a lit lower lip, a shaded upper edge */
-  opacity: 0.78;
-  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.95)) drop-shadow(0 -0.5px 0 rgba(20, 19, 18, 0.25));
+  width: 64px;
+  height: 18px;
+  background: #3b3834;
+  -webkit-mask: url(/wordmark.png) center / contain no-repeat;
+  mask: url(/wordmark.png) center / contain no-repeat;
 }

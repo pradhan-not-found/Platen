@@ -11,12 +11,8 @@ export default function WritePage() {
   return (
     <main className="site write">
       <header className="site-head">
-        <a href="/" className="wordmark">
-          <span className="wordmark-well">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="wordmark-logo" src="/typewriter.png" alt="" width={30} height={26} />
-          </span>
-          Platen
+        <a href="/" className="wordmark" aria-label="Platen">
+          <span className="wordmark-type" />
         </a>
         <InstallButton />
       </header>
