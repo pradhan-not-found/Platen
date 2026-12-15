@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Courier_Prime, Fragment_Mono } from "next/font/google";
+import { Courier_Prime, Fragment_Mono, Gelasio } from "next/font/google";
 import "./globals.css";
 
 // Paper type (typewriter serif with a true italic) and a sans-mono stand-in for
 // Courier Prime Sans until its licensed files are added to /public/fonts.
 const type = Courier_Prime({ subsets: ["latin"], weight: ["400", "700"], style: ["normal", "italic"], variable: "--font-type" });
 const label = Fragment_Mono({ subsets: ["latin"], weight: "400", variable: "--font-label" });
+// Letter serif: Georgia where the system has it; Gelasio (drawn to Georgia's metrics) everywhere else, e.g. Android.
+const serif = Gelasio({ subsets: ["latin"], weight: ["400"], variable: "--font-serif" });
 
 export const metadata: Metadata = {
   title: "Platen — a typewriter for letters that matter",
@@ -19,7 +21,7 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${type.variable} ${label.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${type.variable} ${label.variable} ${serif.variable}`} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );

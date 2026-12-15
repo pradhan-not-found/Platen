@@ -58,7 +58,7 @@
   --blue-5: #46698c;
 
   --serif: "Signifier", "Iowan Old Style", Georgia, serif;
-  --text: "Martina Plantijn", "Iowan Old Style", Georgia, serif;
+  --text: "Martina Plantijn", "Iowan Old Style", Georgia, var(--font-serif), serif;
   /* labels + nav: Courier Prime Sans (sans mono), Fragment Mono until the files are added */
   --mono: "Courier Prime Sans", var(--font-label), ui-monospace, monospace;
   /* the paper: a typewriter serif with a real italic */
