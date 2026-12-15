@@ -1650,3 +1650,41 @@ body {
   mask: var(--wm) center / contain no-repeat, var(--wm) center calc(50% + 1.2px) / contain no-repeat;
   mask-composite: subtract;
 }
+
+/* Install: engraved lettering in the page itself, no well, matching the wordmark */
+.install-btn,
+.install-btn:hover,
+.install-btn:active,
+.install-btn:focus-visible {
+  height: auto;
+  padding: 6px 0;
+  gap: 10px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  transform: none;
+  color: #34312d;
+  -webkit-font-smoothing: antialiased;
+  /* shade from the upper wall, light on the lower lip */
+  text-shadow:
+    0 1px 0 #fff,
+    0 -0.6px 0 rgba(0, 0, 0, 0.35);
+}
+.install-btn:hover {
+  color: #141312;
+}
+.install-btn:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+}
+.install-btn::before {
+  content: none;
+}
+.install-btn .install-ico {
+  width: auto;
+  height: auto;
+  background: none;
+  box-shadow: none;
+  border: 0;
+  filter: drop-shadow(0 1px 0 #fff) drop-shadow(0 -0.6px 0 rgba(0, 0, 0, 0.35));
+}
