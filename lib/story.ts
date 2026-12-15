@@ -181,8 +181,39 @@ export async function makeStory({ text, from }: { text: string; from?: string })
 }
 
 /** Share to Instagram / WhatsApp / anything via the system sheet; fall back to a download. */
+/* Inside the Android app the WebView has no Web Share or downloads: use Capacitor's native plugins. */
+type NativePlugins = {
+  Filesystem?: { writeFile: (o: { path: string; data: string; directory: string }) => Promise<{ uri: string }> };
+  Share?: { share: (o: { title?: string; files?: string[]; dialogTitle?: string }) => Promise<unknown> };
+};
+type CapacitorGlobal = { isNativePlatform?: () => boolean; Plugins?: NativePlugins };
+
+function nativePlugins(): Required<NativePlugins> | null {
+  const cap = (window as unknown as { Capacitor?: CapacitorGlobal }).Capacitor;
+  if (!cap?.isNativePlatform?.() || !cap.Plugins?.Filesystem || !cap.Plugins?.Share) return null;
+  return cap.Plugins as Required<NativePlugins>;
+}
+
+const toBase64 = (blob: Blob) =>
+  new Promise<string>((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(String(r.result).split(",")[1] ?? "");
+    r.onerror = () => rej(r.error);
+    r.readAsDataURL(blob);
+  });
+
 export async function shareStory(opts: { text: string; from?: string; name?: string }) {
   const blob = await makeStory(opts);
+  const native = nativePlugins();
+  if (native) {
+    const { uri } = await native.Filesystem.writeFile({ path: `${opts.name ?? "platen"}.png`, data: await toBase64(blob), directory: "CACHE" });
+    try {
+      await native.Share.share({ title: "Platen", files: [uri], dialogTitle: "Share your letter" });
+      return "shared" as const;
+    } catch {
+      return "cancelled" as const;
+    }
+  }
   const file = new File([blob], `${opts.name ?? "platen"}.png`, { type: "image/png" });
   const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean };
   if (nav.share && nav.canShare?.({ files: [file] })) {

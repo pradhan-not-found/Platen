@@ -3,11 +3,11 @@ import AppShell from "@/components/AppShell";
 
 export const metadata: Metadata = {
   title: "Platen — the app",
-  description: "A pocket typewriter. One page, three thousand characters, a lamp to write by.",
+  description: "A typewriter for letters that matter.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#161616",
+  themeColor: "#f3eee3",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,

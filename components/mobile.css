@@ -24,11 +24,17 @@
     var(--mottle),
     #f3eee3;
 }
-@media (min-width: 561px) {
-  body:has(.np-app) { background: #e6e0d4; }
+/* /app shows the phone app on phones and tablets, the page about it on computers */
+.appshell-phone { display: none; }
+@media (max-width: 600px), (pointer: coarse) {
+  .appshell-phone { display: block; }
+  .appshell-desktop { display: none !important; }
+  body:has(.appshell-phone) { background: #f3eee3; }
+}
+@media (min-width: 561px) and (pointer: coarse) {
+  body:has(.appshell-phone) { background: #e6e0d4; }
   .np-app { box-shadow: 0 0 0 1px rgba(20, 19, 18, 0.06), 0 30px 80px -30px rgba(60, 40, 10, 0.35); }
 }
-body:has(.np-app) { background: #f3eee3; }
 
 /* top bar: count on the left, sound and Share on the right */
 .np-top {
@@ -167,6 +173,3 @@ body:has(.np-app) { background: #f3eee3; }
   12%, 85% { opacity: 1; transform: translate(-50%, 0); }
   100% { opacity: 0; }
 }
-
-/* inside the desktop phone preview: clear the camera island */
-.np-app.is-framed { padding-top: 34px; max-width: none; box-shadow: none; }

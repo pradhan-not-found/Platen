@@ -19,7 +19,7 @@ const fmt = (n: number) => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
  * The phone app: a red opening card with the wordmark, then one sheet of textured paper to write on.
  * The page is kept on the device; Share turns it into a paper story card.
  */
-export default function MobileTypewriter({ framed = false }: { framed?: boolean }) {
+export default function MobileTypewriter() {
   const [text, setText] = useState("");
   const [prefs, setPrefs] = useState<Prefs>(DEFAULTS);
   const [ready, setReady] = useState(false);
@@ -109,7 +109,7 @@ export default function MobileTypewriter({ framed = false }: { framed?: boolean 
   const typing = vh !== null;
 
   return (
-    <div className={`np-app ${framed ? "is-framed" : ""} ${typing ? "is-typing" : ""}`} style={vh ? { height: vh } : undefined}>
+    <div className={`np-app ${typing ? "is-typing" : ""}`} style={vh ? { height: vh } : undefined}>
       <header className="np-top">
         <span className="np-count" aria-live="polite">
           {fmt(text.length)} / {fmt(LIMIT)}

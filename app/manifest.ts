@@ -4,15 +4,15 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/app",
-    name: "Platen — pocket typewriter",
+    name: "Platen",
     short_name: "Platen",
-    description: "One page, three thousand characters, and a lamp to write by.",
+    description: "A typewriter for letters that matter.",
     start_url: "/app",
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#161616",
-    theme_color: "#161616",
+    background_color: "#d41414",
+    theme_color: "#d41414",
     categories: ["productivity", "lifestyle"],
     icons: [
       { src: "/icons/192", sizes: "192x192", type: "image/png", purpose: "any" },

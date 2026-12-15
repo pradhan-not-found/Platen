@@ -1,31 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import MobileTypewriter from "./MobileTypewriter";
 import { ANDROID_APK } from "@/lib/download";
 import InstallButton from "./InstallButton";
 
 /**
- * /app is a phone app. On a phone (or inside the preview frame) it runs full-screen.
- * On a computer it shows the live app inside a phone, plus a QR code to open it on your phone.
+ * /app: on a phone it is the app itself (opening card, then the paper page); on a computer it is the
+ * page about the app. Both are in the first HTML and CSS picks one, so the app paints at once,
+ * before any script runs (an installed web app waits on its splash until the first paint).
  */
 export default function AppShell() {
-  const [view, setView] = useState<"phone" | "desktop" | null>(null);
-  const [framed, setFramed] = useState(false);
   const [ios, setIos] = useState(false);
 
-  useEffect(() => {
-    const framed = new URLSearchParams(window.location.search).has("frame");
-    const phone = window.matchMedia("(max-width: 600px), (pointer: coarse)").matches;
-    setFramed(framed);
-    setView(framed || phone ? "phone" : "desktop");
-  }, []);
-
-  if (view === null) return <div className="appshell-blank" />;
-  if (view === "phone") return <MobileTypewriter framed={framed} />;
-
   return (
-    <main className="appshell">
+    <>
+    <div className="appshell-phone">
+      <MobileTypewriter />
+    </div>
+    <main className="appshell appshell-desktop">
       <header className="site-head">
         <a href="/" className="wordmark" aria-label="Platen">
           <span className="wordmark-type" />
@@ -68,5 +61,6 @@ export default function AppShell() {
         </div>
       </section>
     </main>
+    </>
   );
 }
