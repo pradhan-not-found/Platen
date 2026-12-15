@@ -1763,3 +1763,13 @@ body {
   border: 0;
   background: none;
 }
+/* the old underline rule must not reach the engraved links */
+.intro-links a.engrave::after,
+.intro-links a.engrave:hover::after {
+  inset: 0;
+  right: 0;
+  bottom: 0;
+  height: auto;
+  transform: none;
+  transition: none;
+}
