@@ -1,3 +1,5 @@
+<p align="center"><img src=".github/banner.png" alt="Platen" width="100%"></p>
+
 # Platen
 
 A typewriter for letters that matter. Write slowly on a sheet that keeps every keystroke, then send it to someone who will watch it type itself out.
