@@ -1609,29 +1609,45 @@ body {
     0 -1px 0 rgba(20, 19, 18, 0.04);
 }
 
-/* wordmark: the "platen." lettering cut straight into the page, no well */
-.wordmark {
+/* engraved lettering: "platen." and "install", cut straight into the page */
+.wordmark,
+.install-word {
   position: relative;
   display: block;
+  flex: none;
+}
+.wordmark {
   width: 80px;
   height: 21px;
   --wm: url(/wordmark.png);
 }
+.install-word {
+  /* same type size as the wordmark (no descender, so a little shorter) */
+  width: 84px;
+  height: 17.5px;
+  margin-top: -3px;
+  --wm: url(/install.png);
+}
 .wordmark-type,
+.engrave-ink,
 .wordmark::before,
-.wordmark::after {
+.wordmark::after,
+.install-word::before,
+.install-word::after {
   position: absolute;
   inset: 0;
   display: block;
 }
 /* the floor of the cut */
-.wordmark-type {
+.wordmark-type,
+.engrave-ink {
   background: linear-gradient(180deg, #2a2724 0%, #45413c 100%);
   -webkit-mask: var(--wm) center / contain no-repeat;
   mask: var(--wm) center / contain no-repeat;
 }
 /* light catching the lower lip, just outside the letters */
-.wordmark::after {
+.wordmark::after,
+.install-word::after {
   content: "";
   background: #fff;
   -webkit-mask: var(--wm) center calc(50% + 1px) / contain no-repeat, var(--wm) center / contain no-repeat;
@@ -1640,7 +1656,8 @@ body {
   mask-composite: subtract;
 }
 /* shadow cast by the upper wall, just inside the letters */
-.wordmark::before {
+.wordmark::before,
+.install-word::before {
   content: "";
   z-index: 1;
   background: #000;
@@ -1681,10 +1698,16 @@ body {
   content: none;
 }
 .install-btn .install-ico {
-  width: auto;
-  height: auto;
+  width: 20px;
+  height: 20px;
+  flex: none;
   background: none;
   box-shadow: none;
   border: 0;
+  border-radius: 0;
+  color: #34312d;
   filter: drop-shadow(0 1px 0 #fff) drop-shadow(0 -0.6px 0 rgba(0, 0, 0, 0.35));
+}
+.install-btn:hover .engrave-ink {
+  background: #141312;
 }

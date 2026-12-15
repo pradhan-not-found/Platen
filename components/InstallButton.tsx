@@ -54,13 +54,21 @@ export default function InstallButton() {
 
   return (
     <div className="install">
-      <button className="install-btn" onClick={onClick}>
-        <span className="install-ico">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          {installed ? <path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM11 17h2" /> : <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />}
+      <button className="install-btn" onClick={onClick} aria-label={installed ? "Open app" : canPrompt ? "Install" : "Get the app"}>
+        <svg className="install-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <defs>
+            <filter id="install-ink" x="-20%" y="-20%" width="140%" height="140%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="3" />
+              <feDisplacementMap in="SourceGraphic" scale="1.1" />
+            </filter>
+          </defs>
+          <g filter="url(#install-ink)">
+            <path d="M12 3.5v11M7 10l5 5 5-5M4.5 20h15" />
+          </g>
         </svg>
+        <span className="install-word" aria-hidden>
+          <span className="engrave-ink" />
         </span>
-        {installed ? "Open app" : canPrompt ? "Install" : "Get the app"}
       </button>
       {tip && (
         <div className="install-tip" role="dialog" aria-label="Install on iPhone">
