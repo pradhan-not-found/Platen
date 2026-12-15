@@ -1,5 +1,5 @@
-# Builds the Platen desktop app for macOS, Windows and Linux and publishes it
-# to a GitHub release. The site's "install" button links straight to these files,
+# Builds the Platen desktop app for macOS, Windows and Linux, and the Android
+# app, and publishes them to a GitHub release. The site's "install" button links straight to these files,
 # so a click starts the download. Runs on every version tag (v1.2.0, …).
 name: Release desktop app
 
@@ -67,8 +67,63 @@ jobs:
             desktop/dist/Platen-linux.AppImage
           if-no-files-found: error
 
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            mobile/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Export the site
+        run: |
+          npm ci
+          PLATEN_EXPORT=1 npx next build
+          rm -rf mobile/www
+          cp -R .next-export mobile/www
+          # the app opens straight onto the typewriter
+          echo '<!doctype html><meta charset="utf-8"><title>Platen</title><script>location.replace("/app/")</script>' > mobile/www/index.html
+
+      - name: Sync the Android project
+        working-directory: mobile
+        run: |
+          npm ci
+          npx cap sync android
+
+      - name: Version from tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        working-directory: mobile/android
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          code=$(echo "$v" | awk -F. '{ print $1*10000 + $2*100 + $3 }')
+          sed -i "s/versionCode [0-9]*/versionCode $code/; s/versionName \"[^\"]*\"/versionName \"$v\"/" app/build.gradle
+
+      - name: Build the APK
+        working-directory: mobile/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon > ../../android.log 2>&1 || { echo "::error title=gradle::$(grep -E 'error|FAILURE|What went wrong' -A3 ../../android.log | tail -n 15 | tr '\n' ' ')"; exit 1; }
+          mkdir -p ../../dist
+          cp app/build/outputs/apk/debug/app-debug.apk ../../dist/Platen-android.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: platen-android
+          path: dist/Platen-android.apk
+          if-no-files-found: error
+
   release:
-    needs: build
+    needs: [build, android]
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/v')
     steps:

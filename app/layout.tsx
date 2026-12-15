@@ -19,7 +19,7 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${type.variable} ${label.variable}`}>
+    <html lang="en" className={`${type.variable} ${label.variable}`} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );

@@ -16,8 +16,8 @@ export default function Home() {
       <section className="intro">
         <Logo />
         <p className="intro-text">
-          Platen is a typewriter for letters that matter. Write slowly, on a sheet that keeps every keystroke, then send it
-          to someone who will watch it type itself out, the way it was written.
+          Some things deserve more than a text. Platen gives you one quiet page and a machine that keeps every keystroke,
+          so the person you write to sees each word arrive, one letter at a time.
         </p>
         <div className="intro-links">
           <a href="/write" className="engrave" aria-label="Write a letter" style={{ ["--wm" as string]: "url(/write-a-letter.png)", width: 150, height: 16.1 }}>

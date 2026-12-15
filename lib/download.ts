@@ -8,6 +8,9 @@ export const DOWNLOADS = {
   linux: { label: "Linux", file: "Platen-linux.AppImage", url: latest("Platen-linux.AppImage") },
 } as const;
 
+/** Phone app: an Android APK built by the same workflow. iPhone installs from Safari (Add to Home Screen). */
+export const ANDROID_APK = latest("Platen-android.apk");
+
 export type DesktopOS = keyof typeof DOWNLOADS;
 
 /** Which desktop installer fits this computer; null on phones and tablets. */
