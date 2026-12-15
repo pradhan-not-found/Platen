@@ -1608,3 +1608,34 @@ body {
     0 1px 0 #fff,
     0 -1px 0 rgba(20, 19, 18, 0.04);
 }
+
+/* wordmark: the inked typewriter engraved into a round well, beside the spaced caps */
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.wordmark-well {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(180deg, rgba(20, 19, 18, 0.07) 0%, rgba(20, 19, 18, 0.025) 45%, rgba(255, 255, 255, 0.4) 100%),
+    #f3f2ef;
+  box-shadow:
+    inset 0 2px 3px rgba(20, 19, 18, 0.16),
+    inset 0 1px 1px rgba(20, 19, 18, 0.12),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 0 0 1px rgba(20, 19, 18, 0.06),
+    0 1px 0 #fff;
+}
+.wordmark-logo {
+  width: 30px;
+  height: auto;
+  display: block;
+  /* pressed into the surface: soft ink, a lit lower lip, a shaded upper edge */
+  opacity: 0.78;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.95)) drop-shadow(0 -0.5px 0 rgba(20, 19, 18, 0.25));
+}
