@@ -29,7 +29,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
           cache-dependency-path: |
             package-lock.json
@@ -47,11 +47,16 @@ jobs:
         working-directory: desktop
         run: npm pkg set version="${GITHUB_REF_NAME#v}"
 
+      - name: Install app dependencies
+        working-directory: desktop
+        run: |
+          npm ci > ../ci.log 2>&1 || { echo "::error title=npm ci::$(tail -n 25 ../ci.log | tr '\n' ' ')"; exit 1; }
+
       - name: Build the app
         working-directory: desktop
         run: |
-          npm ci
-          npx electron-builder --publish never
+          npx electron-builder --publish never > ../build.log 2>&1 || { echo "::error title=electron-builder::$(tail -n 30 ../build.log | tr '\n' ' ')"; exit 1; }
+          ls -la dist
 
       - uses: actions/upload-artifact@v4
         with:
