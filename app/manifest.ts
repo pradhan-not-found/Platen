@@ -3,11 +3,11 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    id: "/app",
+    id: "/pad",
     name: "Platen",
     short_name: "Platen",
     description: "A typewriter for letters that matter.",
-    start_url: "/app",
+    start_url: "/pad",
     scope: "/",
     display: "standalone",
     orientation: "portrait",

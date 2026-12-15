@@ -1,7 +1,7 @@
 // Platen service worker: always network-first so updates show immediately;
 // the cache is only an offline fallback.
-const CACHE = "platen-v2";
-const SHELL = ["/", "/app", "/manifest.webmanifest", "/icons/192", "/icons/512"];
+const CACHE = "platen-v3";
+const SHELL = ["/", "/app", "/pad", "/manifest.webmanifest", "/icons/192", "/icons/512"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

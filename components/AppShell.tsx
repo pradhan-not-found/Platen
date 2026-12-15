@@ -1,24 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import MobileTypewriter from "./MobileTypewriter";
 import { ANDROID_APK } from "@/lib/download";
 import InstallButton from "./InstallButton";
 
-/**
- * /app: on a phone it is the app itself (opening card, then the paper page); on a computer it is the
- * page about the app. Both are in the first HTML and CSS picks one, so the app paints at once,
- * before any script runs (an installed web app waits on its splash until the first paint).
- */
+/** /app: where to get Platen, on every screen size. The app itself lives at /pad. */
 export default function AppShell() {
   const [ios, setIos] = useState(false);
 
   return (
-    <>
-    <div className="appshell-phone">
-      <MobileTypewriter />
-    </div>
-    <main className="appshell appshell-desktop">
+    <main className="appshell">
       <header className="site-head">
         <a href="/" className="wordmark" aria-label="Platen">
           <span className="wordmark-type" />
@@ -51,16 +42,15 @@ export default function AppShell() {
             <button type="button" onClick={() => setIos((v) => !v)} aria-expanded={ios}>
               iPhone
             </button>
-            <a href="/write">Write in the browser</a>
+            <a href="/pad">Write in the browser</a>
           </nav>
           {ios && (
             <p className="app-note">
-              Open this page in Safari on your iPhone, tap Share, then Add to Home Screen.
+              Open Platen in Safari on your iPhone, tap Share, then Add to Home Screen. It opens full-screen, like any app.
             </p>
           )}
         </div>
       </section>
     </main>
-    </>
   );
 }

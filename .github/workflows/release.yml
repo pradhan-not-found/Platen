@@ -38,7 +38,7 @@ jobs:
           cp -R .next-export mobile/www
           # the app opens straight onto the page: Capacitor serves the root index.html
           # for every extensionless path, so the root must be the app page itself (a redirect would loop)
-          cp mobile/www/app/index.html mobile/www/index.html
+          cp mobile/www/pad/index.html mobile/www/index.html
 
       - name: Sync the Android project
         working-directory: mobile
