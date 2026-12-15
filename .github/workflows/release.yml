@@ -55,7 +55,7 @@ jobs:
       - name: Build the app
         working-directory: desktop
         run: |
-          npx electron-builder --publish never > ../build.log 2>&1 || { echo "::error title=electron-builder::$(tail -n 30 ../build.log | tr '\n' ' ')"; exit 1; }
+          npx electron-builder --publish never > ../build.log 2>&1 || { echo "::error title=electron-builder::$(grep -vE 'downloaded|searching for node|no node modules|traversal' ../build.log | tail -n 10 | tr '\n' ' ')"; exit 1; }
           ls -la dist
 
       - uses: actions/upload-artifact@v4
