@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useRef } from "react";
 
 /* ------------------------------------------------------------------
-   Typewriter sound engine — fully synthesized (no audio files).
-   Each keystroke is layered like a real machine:
+   Typewriter sound engine. Plays the real recordings in
+   /public/sounds when present; otherwise each keystroke is
+   synthesized, layered like a real machine:
      key travel click → typebar strike (clack + body thump + metal tick)
      → escapement tick.  Space is a dull thunk, Return is a ratchet
    zip with a bell. Everything is slightly randomized and sent through
@@ -44,10 +45,10 @@ async function loadSamples(ctx: AudioContext, into: Samples) {
   [into.space, into.ret, into.bell, into.back] = await Promise.all([get("space.mp3"), get("return.mp3"), get("bell.mp3"), get("backspace.mp3")]);
 }
 
-function sample(e: Engine, buf: AudioBuffer, gain = 1, wet = 0.6) {
+function sample(e: Engine, buf: AudioBuffer, gain = 1, wet = 0.22) {
   const src = e.ctx.createBufferSource();
   src.buffer = buf;
-  src.playbackRate.value = jit(1, 0.035);
+  src.playbackRate.value = jit(1, 0.025);
   const g = e.ctx.createGain();
   g.gain.value = jit(gain, 0.12);
   src.connect(g);
@@ -177,7 +178,7 @@ function playBack(e: Engine) {
 }
 
 function playBell(e: Engine, at = 0) {
-  if (e.samples.bell) return sample(e, e.samples.bell, 0.7, 1);
+  if (e.samples.bell) return sample(e, e.samples.bell, 0.7, 0.4);
   const t = e.ctx.currentTime + 0.004 + at;
   const f0 = jit(1680, 0.02);
   const partials: [number, number, number][] = [
