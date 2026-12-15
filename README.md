@@ -2,7 +2,9 @@
 
 # Platen
 
-A typewriter for letters that matter. Write slowly on a sheet that keeps every keystroke, then send it to someone who will watch it type itself out.
+## About
+
+<p align="center"><img src=".github/about.png" alt="Platen is a typewriter for letters that matter. Write slowly, on a sheet that keeps every keystroke, then send it to someone who will watch it type itself out, the way it was written." width="100%"></p>
 
 - `/` — landing page
 - `/write` — the typewriter: type with your keyboard, share a link, download the sheet as PNG
