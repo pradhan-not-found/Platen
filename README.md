@@ -1,4 +1,4 @@
-<p align="center"><img src=".github/banner.png" alt="Platen" width="100%"></p>
+<p align="center"><img src=".github/banner.png" alt="Platen" width="600"></p>
 
 # Platen
 
